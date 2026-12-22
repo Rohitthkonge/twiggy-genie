@@ -1,8 +1,8 @@
-from sqlalchemy import Column, String, Integer, Float, Boolean, ForeignKey, JSON
+from sqlalchemy import Column, DateTime, String, Integer, Float, Boolean, ForeignKey, JSON
 from sqlalchemy.orm import relationship
 from backend.database import Base
 import uuid
-
+from datetime import datetime, timezone
 
 class Restaurant(Base):
     __tablename__ = "restaurants"
@@ -89,3 +89,95 @@ class CartItem(Base):
     quantity = Column(Integer, nullable=False, default=1)
 
     dish = relationship("Dish")
+class Order(Base):
+    __tablename__ = "orders"
+
+    id = Column(
+        String,
+        primary_key=True,
+        default=lambda: str(uuid.uuid4())
+    )
+
+    user_id = Column(
+        String,
+        ForeignKey("users.id"),
+        nullable=False,
+        index=True
+    )
+
+    total = Column(Integer, nullable=False)
+    status = Column(String, default="PLACED", nullable=False)
+    eta_minutes = Column(Integer, nullable=False)
+    address = Column(String, nullable=False)
+
+    created_at = Column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc)
+    )
+
+    items = relationship("OrderItem", back_populates="order")
+
+class OrderItem(Base):
+    __tablename__ = "order_items"
+
+    id = Column(
+        String,
+        primary_key=True,
+        default=lambda: str(uuid.uuid4())
+    )
+
+    order_id = Column(
+        String,
+        ForeignKey("orders.id"),
+        nullable=False,
+        index=True
+    )
+
+    dish_id = Column(
+        String,
+        ForeignKey("dishes.id"),
+        nullable=False
+    )
+
+    name = Column(String, nullable=False)
+    quantity = Column(Integer, nullable=False)
+    price = Column(Integer, nullable=False)
+
+    order = relationship("Order", back_populates="items")
+
+class OrderConfirmation(Base):
+    __tablename__ = "order_confirmations"
+
+    id = Column(
+        String,
+        primary_key=True,
+        default=lambda: str(uuid.uuid4())
+    )
+
+    user_id = Column(
+        String,
+        ForeignKey("users.id"),
+        nullable=False,
+        index=True
+    )
+
+    cart_snapshot = Column(JSON, nullable=False)
+    total = Column(Integer, nullable=False)
+
+    requires_extra_confirmation = Column(
+        Boolean,
+        default=False,
+        nullable=False
+    )
+
+    used = Column(Boolean, default=False, nullable=False)
+
+    expires_at = Column(
+        DateTime(timezone=True),
+        nullable=False
+    )
+
+    created_at = Column(
+        DateTime(timezone=True),
+        default=lambda: datetime.now(timezone.utc)
+    )

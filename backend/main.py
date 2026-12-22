@@ -7,6 +7,7 @@ from backend.models import Restaurant, Dish
 from backend.safety import is_safe_dish
 from backend.auth import router as auth_router
 from backend.cart import router as cart_router
+from backend.orders import router as orders_router
 
 
 app = FastAPI(
@@ -16,6 +17,7 @@ app = FastAPI(
 
 app.include_router(auth_router)
 app.include_router(cart_router)
+app.include_router(orders_router)
 
 
 @app.get("/")
