@@ -1,6 +1,8 @@
+
 from fastapi import FastAPI, Depends, HTTPException
 from sqlalchemy.orm import Session
 from typing import Literal
+from contextlib import asynccontextmanager
 
 from backend.database import get_db
 from backend.models import Restaurant, Dish
@@ -8,11 +10,19 @@ from backend.safety import is_safe_dish
 from backend.auth import router as auth_router
 from backend.cart import router as cart_router
 from backend.orders import router as orders_router
+from backend.mcp_server import mcp
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    async with mcp.session_manager.run():
+        yield
 
 
 app = FastAPI(
     title="Twiggy Genie API",
-    version="1.0.0"
+    version="1.0.0",
+    lifespan=lifespan
 )
 
 app.include_router(auth_router)
@@ -93,3 +103,6 @@ def get_menu(
         dish for dish in dishes
         if is_safe_dish(dish, diet, blocked)
     ]
+
+
+app.mount("/", mcp.streamable_http_app())
