@@ -1,0 +1,397 @@
+:root {
+  background: #fcfaf5;
+  color: #29231b;
+  --orange: #c74717;
+  --edge: #e7dfd3;
+  color-scheme: light;
+}
+.store {
+  max-width: 1620px;
+  margin: auto;
+  padding: 0 4vw;
+}
+button,
+input,
+select {
+  background: #fff;
+  color: #302720;
+  border-color: var(--edge);
+}
+.primary {
+  background: #cf481a;
+  color: white;
+}
+.primary:hover {
+  background: #a83610;
+}
+h2 {
+  letter-spacing: -0.04em;
+  font-size: 24px;
+}
+p,
+span,
+label,
+code {
+  color: #736c63;
+}
+nav,
+.city,
+.heading,
+.heading label,
+.lookup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+nav {
+  height: 85px;
+  border-bottom: 1px solid var(--edge);
+}
+nav h2 svg,
+.city svg {
+  color: var(--orange);
+}
+nav h2 svg {
+  width: 31px;
+  height: 31px;
+}
+.city {
+  margin-left: 26px;
+  gap: 0;
+}
+.city select,
+.account {
+  border: 0;
+  background: none;
+  margin: 0;
+  padding: 10px;
+  font-weight: 600;
+}
+.account {
+  margin-left: auto;
+}
+.spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(285px, 23vw, 370px);
+  gap: 3vw;
+  align-items: start;
+}
+.lead {
+  margin: 44px 0 28px;
+}
+.lead h1 {
+  font-size: clamp(42px, 4.2vw, 72px);
+  margin: 7px 0;
+}
+.lead p {
+  font-size: 16px;
+}
+.categories {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 13px;
+}
+.categories button {
+  flex-direction: column;
+  justify-content: flex-start;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: clamp(12px, 1vw, 16px);
+  gap: 12px;
+}
+.photo {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: url("./assets/food.png");
+  background-size: 306% 204%;
+  background-position: 0.5% 1%;
+  transition: transform 0.2s;
+  box-shadow: 0 6px 16px #5a301c1a;
+}
+.categories button:hover .photo {
+  transform: translateY(-4px);
+}
+.categories [aria-pressed="true"] .photo {
+  outline: 3px solid var(--orange);
+  outline-offset: 3px;
+}
+.categories [aria-pressed="true"] {
+  color: var(--orange);
+}
+.p1 {
+  background-position: 50% 1%;
+}
+.p2 {
+  background-position: 99.5% 1%;
+}
+.p3 {
+  background-position: 0.5% 99%;
+}
+.p4 {
+  background-position: 50% 99%;
+}
+.p5 {
+  background-position: 99.5% 99%;
+}
+.heading {
+  justify-content: space-between;
+  margin: 36px 0 12px;
+  border-top: 1px solid var(--edge);
+  padding-top: 26px;
+}
+.heading input {
+  width: 17px;
+  height: 17px;
+  accent-color: #28734a;
+  margin: 0;
+}
+.choices {
+  display: flex;
+  gap: 8px;
+  overflow: auto;
+  padding: 4px 0 12px;
+  scrollbar-width: thin;
+}
+.choices button {
+  white-space: nowrap;
+  border-radius: 30px;
+}
+.choices span {
+  color: #99713a;
+}
+.choices [aria-pressed="true"] {
+  background: #29231b;
+  color: white;
+}
+.choices [aria-pressed="true"] span {
+  color: #f9ca78;
+}
+.menuTitle {
+  margin: 12px 0;
+}
+.menuTitle h3 {
+  font-size: 19px;
+}
+.lookup {
+  width: 46%;
+  padding-left: 12px;
+  background: white;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+}
+.lookup input {
+  border: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 9px;
+}
+.dishes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(242px, 100%), 1fr));
+  gap: 15px;
+}
+article,
+.panel,
+#bag {
+  background: white;
+  border-color: var(--edge);
+}
+article {
+  gap: 2px;
+  border-radius: 16px;
+}
+article p {
+  font-size: 13px;
+}
+article header {
+  margin-top: auto;
+  padding-top: 13px;
+}
+article button {
+  background: #fff3ea;
+  color: var(--orange);
+  border-color: #f9cbb1;
+  padding: 7px 18px;
+}
+#bag {
+  position: sticky;
+  top: 22px;
+  margin: 44px 0;
+  max-height: 90dvh;
+  overflow: auto;
+  border: 1px solid var(--edge);
+  border-radius: 24px;
+  box-shadow: 0 12px 34px #45240008;
+}
+#bag > p,
+.identity,
+details {
+  padding: 18px 22px;
+  background: #fff2e4;
+}
+.cart,
+.local {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 24px;
+  background: none;
+  border: 0;
+  height: auto;
+}
+.empty,
+.blank {
+  text-align: center;
+  margin: 28px auto;
+  color: #aa8062;
+}
+.empty h3,
+.blank h3 {
+  justify-content: center;
+  color: #302720;
+}
+.blank svg {
+  color: #c95825;
+}
+.line {
+  border-bottom: 1px solid var(--edge);
+  padding-bottom: 16px;
+}
+.line header {
+  margin-top: 10px;
+}
+.line header button {
+  padding: 5px 12px;
+}
+.line header b {
+  margin-left: auto;
+}
+.line > button {
+  margin-top: 9px;
+  width: 100%;
+}
+summary {
+  cursor: pointer;
+}
+footer {
+  margin: 35px 0;
+  color: #756653;
+  font-size: 13px;
+}
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: #241a14a1;
+  display: grid;
+  place-items: center;
+  padding: 15px;
+  overflow: auto;
+}
+.sheet {
+  width: min(100%, 420px);
+  position: relative;
+}
+.sheet > button {
+  position: absolute;
+  right: 15px;
+  top: 18px;
+  padding: 7px;
+}
+.sheet .welcome {
+  background: none;
+  display: block;
+  min-height: auto;
+  padding: 0;
+}
+.welcome > section {
+  display: none;
+}
+.welcome label {
+  color: #504638;
+}
+[role="alert"] {
+  color: #a82e0a;
+}
+@media (max-width: 1100px) {
+  .categories {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .photo {
+    max-width: 130px;
+  }
+  .categories button {
+    font-size: 14px;
+  }
+}
+@media (max-width: 860px) {
+  .spread {
+    display: block;
+  }
+  #bag {
+    position: static;
+    max-height: none;
+  }
+  nav {
+    position: sticky;
+    top: 0;
+    background: #fcfaf5;
+    z-index: 1;
+  }
+  #bag {
+    scroll-margin-top: 120px;
+  }
+  .overlay {
+    z-index: 3;
+  }
+}
+@media (max-width: 600px) {
+  nav {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 14px 0 4px;
+    gap: 3px;
+  }
+  nav h2 {
+    font-size: 19px;
+    gap: 4px;
+  }
+  .city {
+    order: 4;
+    width: 100%;
+    margin: 0;
+  }
+  nav button {
+    padding: 8px;
+    font-size: 13px;
+  }
+  .lead {
+    margin-top: 22px;
+  }
+  .lead h1 {
+    font-size: 37px;
+  }
+  .lead p {
+    font-size: 14px;
+  }
+  .categories {
+    gap: 15px 10px;
+  }
+  .categories button {
+    font-size: 12px;
+  }
+  .heading h2 {
+    font-size: 21px;
+  }
+  .menuTitle {
+    display: block;
+  }
+  .lookup {
+    width: 100%;
+  }
+  .menuTitle h3 {
+    font-size: 17px;
+  }
+}

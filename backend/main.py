@@ -28,6 +28,8 @@ app = FastAPI(
 app.include_router(auth_router)
 app.include_router(cart_router)
 app.include_router(orders_router)
+from backend.genie_chat import router as chat_router
+app.include_router(chat_router)
 
 
 @app.get("/")

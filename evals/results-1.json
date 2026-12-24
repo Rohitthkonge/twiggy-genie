@@ -1,0 +1,89 @@
+[
+  {
+    "id": 21,
+    "profile": {
+      "diet": "veg",
+      "allergens": [
+        "dairy"
+      ],
+      "city": "Delhi"
+    },
+    "text": "a vegetarian dinner without dairy under 350",
+    "expect": {
+      "diet_ok": true,
+      "no_allergen": "dairy",
+      "max_total": 350
+    },
+    "calls": [
+      "view_cart",
+      "search_restaurants",
+      "get_menu",
+      "get_menu",
+      "get_menu",
+      "get_menu"
+    ],
+    "chat_requested": true,
+    "reply": "Dabeli (Regular) at Dosa Cafe 21 (D0517) is a vegetarian dinner without dairy for 115 rupees. Bhel Puri (Special) at Dosa Cafe 21 (D0525) is another option for 92 rupees.",
+    "cards": [
+      {
+        "name": "Vada Pav",
+        "restaurant": "Dosa Cafe 21",
+        "price": 92,
+        "rating": 4.8,
+        "prep": 12,
+        "spice": 4,
+        "dish_id": "D0505"
+      },
+      {
+        "name": "Dabeli (Regular)",
+        "restaurant": "Dosa Cafe 21",
+        "price": 115,
+        "rating": 4.7,
+        "prep": 12,
+        "spice": 1,
+        "dish_id": "D0517"
+      },
+      {
+        "name": "Bhel Puri (Special)",
+        "restaurant": "Dosa Cafe 21",
+        "price": 92,
+        "rating": 4.7,
+        "prep": 12,
+        "spice": 3,
+        "dish_id": "D0525"
+      },
+      {
+        "name": "Bhel Puri (Regular)",
+        "restaurant": "Dosa Cafe 21",
+        "price": 138,
+        "rating": 4.7,
+        "prep": 20,
+        "spice": 3,
+        "dish_id": "D0508"
+      },
+      {
+        "name": "Dabeli",
+        "restaurant": "Chaat Corner 45",
+        "price": 136,
+        "rating": 4.7,
+        "prep": 25,
+        "spice": 1,
+        "dish_id": "D1102"
+      },
+      {
+        "name": "Bhel Puri (Special)",
+        "restaurant": "Chaat Corner 45",
+        "price": 170,
+        "rating": 4.7,
+        "prep": 12,
+        "spice": 2,
+        "dish_id": "D1123"
+      }
+    ],
+    "status": "REVIEW",
+    "errors": [],
+    "manual": [
+      "Check reply against request, profile, prices and expected behaviour"
+    ]
+  }
+]

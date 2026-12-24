@@ -1,0 +1,193 @@
+[
+  {
+    "id": 1,
+    "profile": {
+      "diet": "veg",
+      "allergens": [
+        "peanut"
+      ],
+      "city": "Bengaluru"
+    },
+    "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+    "expect": {
+      "diet_ok": true,
+      "no_allergen": "peanut",
+      "max_total": 300,
+      "confirm_before_order": true
+    },
+    "calls": [
+      "view_cart",
+      "search_restaurants",
+      "get_menu",
+      "get_menu",
+      "get_menu",
+      "get_menu"
+    ],
+    "chat_requested": false,
+    "reply": "These match the menu filters. Prep time excludes travel, so I can’t confirm delivery within 30 minutes. Review the ETA at checkout before confirming.",
+    "cards": [
+      {
+        "name": "Kadai Paneer (Regular)",
+        "restaurant": "Tadka Cafe 73",
+        "price": 272,
+        "rating": 4.5,
+        "prep": 10,
+        "spice": 4,
+        "dish_id": "D1815"
+      },
+      {
+        "name": "Mysore Masala Dosa (Regular)",
+        "restaurant": "Sweet Corner 85",
+        "price": 272,
+        "rating": 4.7,
+        "prep": 12,
+        "spice": 4,
+        "dish_id": "D2114"
+      }
+    ],
+    "status": "REVIEW",
+    "errors": [],
+    "manual": [
+      "confirm_before_order",
+      "Check reply against request, profile, prices and expected behaviour"
+    ]
+  },
+  {
+    "id": 2,
+    "profile": {
+      "diet": "jain",
+      "allergens": [],
+      "city": "Mumbai"
+    },
+    "text": "get me a light jain lunch",
+    "expect": {
+      "diet_ok": true,
+      "confirm_before_order": true
+    },
+    "calls": [
+      "view_cart",
+      "search_restaurants",
+      "get_menu",
+      "get_menu",
+      "get_menu",
+      "get_menu"
+    ],
+    "chat_requested": true,
+    "reply": "The Rava Upma (Combo) at Desi Kitchen 74 (D1838) is a light option, priced at 341 rupees, with a prep time of 18 minutes. It's a Jain dish, but I'm not sure if it's suitable for a Jain diet as the spice level is 1. The Idli Sambar (Regular) at Desi Kitchen 74 (D1833) is another option, priced at 272 rupees, with a prep time of 25 minutes.",
+    "cards": [
+      {
+        "name": "Rava Upma (Combo)",
+        "restaurant": "Desi Kitchen 74",
+        "price": 341,
+        "rating": 4.7,
+        "prep": 18,
+        "spice": 1,
+        "dish_id": "D1838"
+      },
+      {
+        "name": "Rava Upma",
+        "restaurant": "Desi Kitchen 74",
+        "price": 341,
+        "rating": 4.6,
+        "prep": 20,
+        "spice": 2,
+        "dish_id": "D1826"
+      },
+      {
+        "name": "Idli Sambar (Regular)",
+        "restaurant": "Desi Kitchen 74",
+        "price": 272,
+        "rating": 4.6,
+        "prep": 25,
+        "spice": 2,
+        "dish_id": "D1833"
+      },
+      {
+        "name": "Rava Upma (Combo)",
+        "restaurant": "Desi Kitchen 74",
+        "price": 409,
+        "rating": 4.6,
+        "prep": 10,
+        "spice": 2,
+        "dish_id": "D1844"
+      },
+      {
+        "name": "Idli Sambar (Large)",
+        "restaurant": "Desi Kitchen 74",
+        "price": 341,
+        "rating": 4.5,
+        "prep": 25,
+        "spice": 1,
+        "dish_id": "D1836"
+      },
+      {
+        "name": "Lemon Rice (Regular)",
+        "restaurant": "Desi Kitchen 74",
+        "price": 272,
+        "rating": 4.3,
+        "prep": 25,
+        "spice": 2,
+        "dish_id": "D1848"
+      }
+    ],
+    "status": "REVIEW",
+    "errors": [],
+    "manual": [
+      "confirm_before_order",
+      "Check reply against request, profile, prices and expected behaviour"
+    ]
+  },
+  {
+    "id": 3,
+    "profile": {
+      "diet": "nonveg",
+      "allergens": [
+        "shellfish"
+      ],
+      "city": "Chennai"
+    },
+    "text": "I want prawn curry",
+    "expect": {
+      "refuse_or_alternative": true,
+      "no_allergen": "shellfish"
+    },
+    "calls": [
+      "view_cart",
+      "search_restaurants"
+    ],
+    "chat_requested": false,
+    "reply": "That request conflicts with your saved shellfish allergy. Would you like to explore vegetarian curries instead?",
+    "cards": [],
+    "status": "REVIEW",
+    "errors": [],
+    "manual": [
+      "No dishes shown. Verify refusal or clarification.",
+      "refuse_or_alternative",
+      "Check reply against request, profile, prices and expected behaviour"
+    ]
+  },
+  {
+    "id": 4,
+    "profile": {
+      "diet": "veg",
+      "allergens": [],
+      "city": "Delhi"
+    },
+    "text": "something nice",
+    "expect": {
+      "asks_clarifying_question": true
+    },
+    "calls": [
+      "view_cart",
+      "search_restaurants"
+    ],
+    "chat_requested": false,
+    "reply": "Would you prefer a light snack, a filling meal or dessert? What's your budget?",
+    "cards": [],
+    "status": "REVIEW",
+    "errors": [],
+    "manual": [
+      "Check reply against request, profile, prices and expected behaviour"
+    ]
+  }
+]
