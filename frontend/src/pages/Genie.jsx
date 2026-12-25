@@ -152,13 +152,36 @@ export default function Genie({ places, client, cards, track, status }) {
             : /noodle|manchurian/.test(text)
               ? "Chinese"
               : "";
-    const targets = places
-      .filter((r) => !(cuisine || hints) || r.cuisine === (cuisine || hints))
-      .slice(0, 4);
+    const requested = text.match(/\bfrom\s+([^,!?]+)/)?.[1]?.trim();
+    const named =
+      requested && places.find((r) => r.name.toLowerCase() === requested);
+    if (requested && !named)
+      return say(
+        "I couldn't find " +
+          requested +
+          " among open restaurants in your city. Would you like to try another restaurant?",
+      );
+    const biryani = /biryanis?\b/.test(text);
+    const quantity = Number(
+      text.match(/\b(?:order|get|add|buy)\s+(\d+)\b/)?.[1] ||
+        (/\bfor (two|2)\b/.test(text) ? 2 : 1),
+    );
+    if (quantity < 1 || quantity > 50)
+      return say("How many servings would you like, between 1 and 50?");
+    const targets = named
+      ? [named]
+      : places
+          .filter((r) =>
+            biryani
+              ? r.cuisine === "Biryani"
+              : !(cuisine || hints) || r.cuisine === (cuisine || hints),
+          )
+          .slice(0, 4);
     const term = text.match(
       /dosa|idli|vada|upma|paneer|naan|roti|paratha|biryani|jamun|kulfi|noodle|manchurian|chicken|fish|rice|dal\b|chole|samosa|pav bhaji|salad/,
     )?.[0];
     if (
+      !named &&
       !term &&
       !cuisine &&
       !hints &&
@@ -186,6 +209,7 @@ export default function Genie({ places, client, cards, track, status }) {
                 (text.includes("under") ? d.price < max : d.price <= max) &&
                 d.prep_minutes <= mins &&
                 (!text.includes("quick") || d.prep_minutes <= 15) &&
+                (!biryani || /biryani/i.test(d.name)) &&
                 (!term || d.name.toLowerCase().includes(term)) &&
                 (!/breakfast/.test(text) ||
                   /idli|dosa|vada|upma|paratha|sprouts/i.test(d.name)) &&
@@ -201,10 +225,36 @@ export default function Genie({ places, client, cards, track, status }) {
             .map((d) => ({ ...d, restaurant: r.name + " · " })),
         );
       }
+      if (!list.length && biryani)
+        return say(
+          "I couldn't find that biryani in the open menus checked. Would you like another dish? Orders above ₹2,000 require a second confirmation.",
+        );
       if (!list.length)
         return say(
           "No matching dishes in the menus checked. Would you like to try another cuisine or budget?",
         );
+      if (quantity > 1) {
+        const best = list.sort((a, b) => a.price - b.price)[0];
+        const total = best.price * quantity;
+        return say(
+          best.name +
+            " at " +
+            best.restaurant.replace(/ · $/, "") +
+            " costs ₹" +
+            best.price +
+            " × " +
+            quantity +
+            " = ₹" +
+            total +
+            ". " +
+            (total > max ? "This exceeds your budget. " : "") +
+            (total > 2000
+              ? "Two confirmations are required above ₹2,000. "
+              : "") +
+            "Each Add selects one serving. Review the quantity and confirm at checkout. Nothing has been ordered.",
+          [best],
+        );
+      }
       if (/arriv|deliver/.test(text) && Number.isFinite(mins))
         return say(
           "These match the menu filters. Prep time excludes travel, so I can’t confirm delivery within " +
