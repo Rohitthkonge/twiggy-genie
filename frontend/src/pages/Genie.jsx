@@ -77,6 +77,13 @@ export default function Genie({ places, client, cards, track, status }) {
       )
     )
       return say(...lowest(previous));
+    const terms = [...new Set(text.match(
+      /dosa|idli|vada|upma|paneer|naan|roti|paratha|biryani|jamun|kulfi|noodle|manchurian|chicken|fish|\brice|dal\b|chole|samosa|pav bhaji|salad/g,
+    ) || [])];
+    const comparing = terms.length > 1 &&
+      /\b(compare|between|versus|vs|or|better|cheaper|which)\b/.test(text);
+    const term = terms[0];
+    const matches = (dish, word) => dish.name.toLowerCase().includes(word);
     const follow =
       client &&
       previous.length &&
@@ -130,7 +137,7 @@ export default function Genie({ places, client, cards, track, status }) {
         setStream("");
       }
     }
-    if (follow && !/₹|under|below|veg|jain|mild|spicy|minutes/.test(text))
+    if (follow && !comparing && !/₹|under|below|veg|jain|mild|spicy|minutes/.test(text))
       return respond(previous, "Compare the prices and prep times below.");
     const max = Number(
       text.match(/(?:under|below|within|₹|budget|max)\s*₹?\s*(\d+)/)?.[1] ||
@@ -177,9 +184,6 @@ export default function Genie({ places, client, cards, track, status }) {
               : !(cuisine || hints) || r.cuisine === (cuisine || hints),
           )
           .slice(0, 4);
-    const term = text.match(
-      /dosa|idli|vada|upma|paneer|naan|roti|paratha|biryani|jamun|kulfi|noodle|manchurian|chicken|fish|rice|dal\b|chole|samosa|pav bhaji|salad/,
-    )?.[0];
     if (
       !named &&
       !term &&
@@ -210,7 +214,7 @@ export default function Genie({ places, client, cards, track, status }) {
                 d.prep_minutes <= mins &&
                 (!text.includes("quick") || d.prep_minutes <= 15) &&
                 (!biryani || /biryani/i.test(d.name)) &&
-                (!term || d.name.toLowerCase().includes(term)) &&
+                (!term || (comparing ? terms.some(word => matches(d, word)) : matches(d, term))) &&
                 (!/breakfast/.test(text) ||
                   /idli|dosa|vada|upma|paratha|sprouts/i.test(d.name)) &&
                 (!/non.?veg/.test(text) || d.veg_type === "nonveg") &&
@@ -262,9 +266,23 @@ export default function Genie({ places, client, cards, track, status }) {
             " minutes. Review the ETA at checkout before confirming.",
           list.sort((a, b) => a.prep_minutes - b.prep_minutes).slice(0, 6),
         );
+      if (comparing) {
+        // Reserve a spot for each requested dish before limiting the results.
+        const ranked = list.slice().sort((a, b) => b.rating - a.rating);
+        const picks = new Set();
+        const missing = [];
+        for (const word of terms) {
+          const options = ranked.filter(d => matches(d, word));
+          if (!options.length) missing.push(word);
+          else picks.add(options.find(d => !picks.has(d)) || options[0]);
+        }
+        if (missing.length)
+          return say("No match for " + missing.join(", ") +
+            " in the menus checked with your filters. Try another budget or cuisine.", [...picks]);
+        list = [...new Set([...picks, ...ranked])];
+      }
       await respond(
-        list
-          .sort((a, b) => b.rating - a.rating)
+        (comparing ? list : list.sort((a, b) => b.rating - a.rating))
           .slice(
             0,
             /\b(?:three|3)\s+(?:vegetarian|veg|south|breakfast|dishes|options|recommendations|meals|north|quick|mild)\b/.test(
