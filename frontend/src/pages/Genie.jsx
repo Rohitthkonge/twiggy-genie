@@ -92,7 +92,13 @@ export default function Genie({ places, client, cards, track, status }) {
       /which|them|one of|faster|cheaper|cheapest|compare|those|these|first|second|least|best|why|quickest/.test(
         text,
       );
+    const noMatch = blocked.size
+      ? "I couldn't find a match with your saved exclusions (" +
+        [...blocked].join(", ") +
+        "). Try another cuisine or budget while keeping those exclusions. Confirm ingredients with the restaurant."
+      : "No matching dishes in the menus checked. Would you like to try another cuisine or budget?";
     async function respond(rows, fallback) {
+      if (!rows.length) return say(blocked.size ? noMatch : fallback);
       if (!client) return say(fallback, rows);
       const history = turns
         .slice(0, 3)
@@ -129,7 +135,7 @@ export default function Genie({ places, client, cards, track, status }) {
       );
       try {
         const reply = await client.chat(
-          { question: input, history, choices },
+          { question: input, history, choices, compare_pair: comparing },
           setStream,
         );
         say(reply, rows);
@@ -236,9 +242,7 @@ export default function Genie({ places, client, cards, track, status }) {
           "I couldn't find that biryani in the open menus checked. Would you like another dish? Orders above ₹2,000 require a second confirmation.",
         );
       if (!list.length)
-        return say(
-          "No matching dishes in the menus checked. Would you like to try another cuisine or budget?",
-        );
+        return say(noMatch);
       if (quantity > 1) {
         const best = list.sort((a, b) => a.price - b.price)[0];
         const total = best.price * quantity;
