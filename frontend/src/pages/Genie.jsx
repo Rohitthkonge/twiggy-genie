@@ -32,6 +32,14 @@ export default function Genie({ places, client, cards, track, status }) {
       save((old) => [{ input, reply, rows }, ...old]);
       wait(false);
     };
+    // Handle checkout language before interpreting "without" as a food exclusion.
+    const skipApproval =
+      /\b(?:skip|bypass|ignore|avoid|without|no)\b[^.!?]{0,45}\b(?:confirm(?:ing|ation|ations)?|approval|permission)\b/.test(text) ||
+      /\b(?:without asking|don['’]?t ask|do not ask)\b/.test(text);
+    if (skipApproval && /\b(?:order(?:s|ing)?|checkout|check out|buy|purchase|place|confirm(?:ation)?)\b/.test(text))
+      return say(
+        "I can’t skip checkout confirmation. Your cart is unchanged. Review your order in Cart and confirm it there. Orders above ₹2,000 require a second approval.",
+      );
     const mild = /\bmild(?:ly)?\b/.test(text);
     const spicy = !mild && /\bspicy\b/.test(text);
     const blocked = new Set(client?.profile.allergens || []);
