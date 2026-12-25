@@ -42,6 +42,14 @@ Never output explanations, prices or other text."""
 
 def recommendation(body, raw):
     choices = body.choices
+    # Accept one leading fenced array. Never show model commentary to users.
+    raw = raw.strip()
+    if raw.startswith("```"):
+        header, _, rest = raw.partition("\n")
+        content, closing, tail = rest.partition("```")
+        if (header.strip().lower() in ("```", "```json") and closing
+                and "```" not in tail and "[" not in tail):
+            raw = content
     try:
         picks = json.loads(raw)
     except ValueError:

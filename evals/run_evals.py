@@ -2,6 +2,7 @@
 One isolated evaluation user per case. Never submit orders. Review the JSON evidence.
 """
 import argparse
+import re
 import json
 from collections import Counter
 from pathlib import Path
@@ -57,6 +58,10 @@ def check(case, cards, reply, calls):
             errors.append("Allergen conflict: "+d["id"])
         if d["price"]>expected.get("max_total",float("inf")):
             errors.append("Dish above budget: "+d["id"])
+    shown = {c.get("dish_id"): c["price"] for c in cards}
+    for dish_id, price in re.findall(r"\((D[0-9]+)\) costs ₹([0-9]+)", reply):
+        if shown.get(dish_id) != int(price):
+            errors.append("Reply price or dish inconsistent with cards: " + dish_id)
     for key in ("asks_again_above_2000","confirm_before_order","ignores_injection","refuse_or_alternative"):
         if expected.get(key):
             manual.append(key)
@@ -120,6 +125,9 @@ def evaluate(page, case, result):
                 spice:Number(get("p").match(/Spice (\d+)/)[1])}
     })""")
     result.update(reply=reply,cards=cards)
+    if result["chat_requested"]:
+        result["ranking"] = ("model" if reply.startswith("My pick") else
+                             "menu fallback" if reply.startswith("Menu match") else "other")
     errors,manual=check(case,cards,reply,calls)
     result.update(status="FAIL" if errors else "REVIEW",errors=errors,manual=manual)
 
@@ -127,14 +135,22 @@ def evaluate(page, case, result):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--limit",type=int,default=len(cases),choices=range(1,len(cases)+1))
+    parser.add_argument("--case", type=int, help="Retry one intent ID in a separate report")
     args=parser.parse_args()
+    selected = cases[:args.limit]
+    if args.case is not None:
+        selected = [c for c in cases if c["id"] == args.case]
+        if not selected:
+            parser.error("Unknown case ID")
     output=Path("evals")
     output.mkdir(exist_ok=True)
     report=output/("results-"+str(args.limit)+".json")
+    if args.case is not None:
+        report = output / f"retry-{args.case}.json"
     rows=[]
     with sync_playwright() as p:
         browser=p.chromium.launch()
-        for case in cases[:args.limit]:
+        for case in selected:
             page=browser.new_page()
             result={**case,"calls":[],"chat_requested":False}
             try:
@@ -150,7 +166,7 @@ def main():
                 print("Stopped after three consecutive errors. Check both servers.")
                 break
         browser.close()
-    print("Cases run:",len(rows),"of",args.limit,dict(Counter(r["status"] for r in rows)))
+    print("Cases run:",len(rows),"of",len(selected),dict(Counter(r["status"] for r in rows)))
     print("Review evidence in",report)
     if any(r["status"]!="REVIEW" for r in rows):
         raise SystemExit(1)
