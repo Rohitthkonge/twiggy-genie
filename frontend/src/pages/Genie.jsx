@@ -32,6 +32,8 @@ export default function Genie({ places, client, cards, track, status }) {
       save((old) => [{ input, reply, rows }, ...old]);
       wait(false);
     };
+    const mild = /\bmild(?:ly)?\b/.test(text);
+    const spicy = !mild && /\bspicy\b/.test(text);
     const blocked = new Set(client?.profile.allergens || []);
     if (
       blocked.has("shellfish") &&
@@ -223,8 +225,8 @@ export default function Genie({ places, client, cards, track, status }) {
                 ) ||
                   d.veg_type === "veg") &&
                 (!/jain/.test(text) || d.jain_friendly) &&
-                (!/mild/.test(text) || d.spice_level <= 2) &&
-                (!/spicy/.test(text) || d.spice_level >= 4),
+                (!mild || d.spice_level <= 2) &&
+                (!spicy || d.spice_level >= 4),
             )
             .map((d) => ({ ...d, restaurant: r.name + " · " })),
         );
