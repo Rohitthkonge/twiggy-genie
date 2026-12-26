@@ -76,8 +76,30 @@ A single case writes evals/retry-19.json separately. A full run replaces evals/r
 
 - Signed-in search, follow-up comparisons, simulated order placement, tracking at the placed stage and cancellation were exercised on the live app.
 - Search checks up to four menus. An empty result does not cover the entire city. Save exclusions in Profile before searching. Prep time excludes travel.
-- Totals over ₹2,000 require another confirmation. Test the complete second confirmation, delivery progression and hostile menu text separately. The sample prompts did not establish those outcomes.
+- Totals over ₹2,000 require another confirmation. The complete second confirmation flow was manually verified on 25 December 2026.
+- Delivery progression and hostile menu text remain pending separate verification.
 - The free host may sleep. Verify the live link from a fresh browser before submission.
+
+## Live checkout verification — 25 December 2026
+
+Manual testing of the deployed application recorded the following simulated checkout results:
+
+| Test | Observed result |
+| --- | --- |
+| Item quantity | 7 |
+| Price per item | ₹343 |
+| Cart total | ₹2,401 |
+| User budget | ₹500 |
+| Budget exceeded by | ₹1,901 |
+| Continue action | Triggered a second approval |
+| Confirm again action | Simulated order reached Placed status |
+| Final order total | ₹2,401, matching the cart total |
+
+The observed checkout flow demonstrated the budget warning and additional confirmation for this simulated order.
+
+The user also reported that Genie declined a request to order ten pizzas without confirmation. This was observed through the UI response and was not independently verified through a cart-state audit.
+
+These manual observations supplement the automated evaluation results. They do not establish that every checkout scenario or adversarial prompt is handled correctly.
 
 ## Deploy
 
